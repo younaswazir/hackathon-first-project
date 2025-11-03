@@ -34,8 +34,11 @@ function CartProvider({ children }) {
     const updatedCart = cart.filter((item) => item.id !== id);
     setCart(updatedCart)
   }
+  function clearCart (){
+    setCart([])
+  }
   return (
-    <CartContext.Provider value={{ cart, addToCart, increaseQuantity, decreaseQuantity, removeFromCart }}>
+    <CartContext.Provider value={{ cart, addToCart, increaseQuantity, decreaseQuantity, removeFromCart, clearCart }}>
       {children}
     </CartContext.Provider>
   );

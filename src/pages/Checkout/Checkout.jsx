@@ -4,12 +4,17 @@ import { CartContext } from "../../../context/CartContext";
 
 const Checkout = () => {
   const navigate = useNavigate();
-  const { cart } = useContext(CartContext);
+  const { cart, clearCart } = useContext(CartContext);
 
   const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if(cart.length === 0){
+      alert('Your cart is empty');
+      return
+    }
+    clearCart()
     navigate("/");
   };
 
